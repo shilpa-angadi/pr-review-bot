@@ -1,8 +1,25 @@
 # pr-review-bot
 
+[![CI](https://github.com/shilpa-angadi/pr-review-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/pr-review-bot/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** pull-request reviewer. It parses a unified diff and flags common issues on the **added**
 lines — no model, no API, deterministic — and is measured on **labelled diffs** so its accuracy is a
 number, not a claim.
+
+## Demo
+
+<img src="assets/demo.svg" alt="pr-review-bot demo" width="720">
+
+```console
+$ uv run prbot scan --case A
+[low   ] no_tests         (PR)  code changed but no test file was added or updated
+[medium] debug_print      src/app/service.py:11  left-in debug print statement
+[high  ] hardcoded_secret src/app/service.py:12  possible hardcoded secret
+[medium] bare_except      src/app/service.py:15  bare 'except:' swallows all errors
+```
+
+A unified diff reviewed: hardcoded secret, debug print, bare except and missing tests, each with a line number.
+
 
 ## What it flags
 
